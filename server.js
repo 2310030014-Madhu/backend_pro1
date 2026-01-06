@@ -25,8 +25,8 @@ app.post('/api/LCS', (req, res) => {
 
 app.get('/api/EditDistance', (req,res)=>{ 
     try{ 
-        const data = req.query;
-        const ans = EditDistance(data.s1,data.s2,data.s1.length,data.s2.length);
+        const {s1,s2} = req.query;
+        const ans = EditDistance(s1,s2,s1.length,s2.length);
 
         res.status(200).json({message: 'Success',ans});
     }catch(error){ 
